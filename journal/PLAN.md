@@ -49,7 +49,7 @@
 | lec04 | — | — | 雲端學院沒有 |
 | lec05 Math for CG | ✅ | ✅ | 10/16 |
 | lec06 Introduction to WebGL with three.js | ✅ | ✅ | 10/16（10/30 換新版） |
-| lec06 fireworks with three.js | ❌ 缺 | ❌ | 10/16 |
+| lec06 fireworks with three.js | ✅ | ✅ 12 頁 | 10/16 |
 | lec07 3D transformation | ✅ | ✅ 31 頁 | 11/06 |
 | lec08 CG Pipeline and Rendering | ✅ | ✅ 28 頁 | 11/06 建立、11/27 開放 |
 | lec08 lighting and shading | ✅ | ✅ 42 頁 | 同上 |
