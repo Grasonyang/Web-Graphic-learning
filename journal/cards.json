@@ -1,0 +1,1997 @@
+{
+  "_說明": "電腦圖學學習地圖的卡片資料（FigJam「攀岩地圖 lec00–09」頁的來源）。頁碼以 docs/ 的 PDF 為準；status：✅ 已有 lab／作業、🟡 做了一半、⬜ 還沒做；prereq 為先修卡片 id。",
+  "figjam": "https://www.figma.com/board/8Xci3CmZZOmYBG4unaspig?node-id=24-1152",
+  "lectures": [
+    {
+      "id": "L00",
+      "title": "電腦圖學課程介紹",
+      "pages_total": 18,
+      "homework": [
+        {
+          "name": "工作日誌（Diary）",
+          "pages": "p.12–13",
+          "requirement": "每 2 週完成圖學程式練習並上傳工作日誌 PDF（week1-2_yourname.pdf … Week17-18_yourname.pdf），內容：1. 練習清單 2. 程式 3. 成果 4. 心得；使用 AI 工具需逐段說明功能與意義。"
+        },
+        {
+          "name": "作業 Demo（Assignment DEMO）",
+          "pages": "p.14",
+          "requirement": "You need to demo your program assignment in class；使用 AI 工具需逐段說明功能與意義，為評分重點之一。"
+        }
+      ],
+      "issues": [
+        {
+          "pages": "p.18",
+          "type": "過時資源",
+          "description": "learningwebgl.com 早已停止更新／停站；www.chromeexperiments.com/webgl 已改版併入 experiments.withgoogle.com；www.opengl.org 現導向 Khronos。建議改用 MDN WebGL 教學與 threejs.org 官方文件。（依既有知識判斷，未實際連線驗證）"
+        },
+        {
+          "pages": "p.6, p.8, p.10, p.11",
+          "type": "舊版標記",
+          "description": "投影片角落日期為 2/4/18，屬 2018 年舊範本，內容可能未隨課程更新。"
+        },
+        {
+          "pages": "p.7",
+          "type": "大綱與實際講義不對應",
+          "description": "大綱九項中「CSS transition, animation, transformation」與「Texture Mapping」在 docs/ 找不到對應講義；實際講義另有 lec05 Math for CG、lec06 fireworks、lec08 CG Pipeline 等大綱未列的主題。"
+        }
+      ]
+    },
+    {
+      "id": "L01",
+      "title": "Web Graphics 2D 基礎",
+      "pages_total": 35,
+      "homework": [
+        {
+          "name": "Lab Time",
+          "pages": "p.35",
+          "requirement": "Try to draw any interesting graph using canvas API.（課堂練習，非正式作業）"
+        }
+      ],
+      "issues": [
+        {
+          "pages": "p.26",
+          "type": "程式碼錯字",
+          "description": "context.font = \"40pt Ariel\" 的 Ariel 應為 Arial；字型名錯誤時瀏覽器會退回預設字型，不會報錯但字型不對。"
+        },
+        {
+          "pages": "p.18",
+          "type": "程式碼截斷",
+          "description": "SVG 點擊改半徑範例（doCircle）的程式碼超出投影片底部，<svg> 內的 <text> 與 <circle onclick> 部分看不到，無法照抄執行。"
+        },
+        {
+          "pages": "p.33",
+          "type": "潛在錯誤",
+          "description": "直接在 <script> 呼叫 ctx.drawImage(img, 10, 10)，若圖片尚未載入完成會畫不出來；應在 img.onload（或 window load）裡再畫。"
+        },
+        {
+          "pages": "p.21",
+          "type": "說明不精確",
+          "description": "講義說 getElementsByTagName 回傳 live NodeList，實際回傳的是 HTMLCollection（同樣是 live）。"
+        },
+        {
+          "pages": "p.29",
+          "type": "小問題",
+          "description": "ctx.lineWidth = \"10\" 用字串，可運作（會轉成數字）但建議寫數字 10。"
+        },
+        {
+          "pages": "p.25",
+          "type": "參考連結",
+          "description": "border 說明引用的是簡體中文 MDN 頁面（CSS：层叠样式表），可改用繁體或英文 MDN。"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "title": "Web Graphics 2D 進階",
+      "pages_total": 40,
+      "homework": [
+        {
+          "name": "LAB：彈跳球",
+          "pages": "p.7",
+          "requirement": "1. 增加球的數量 2. 增加球與球之間的大小差異 3. 讓球碰觸到邊線即反彈（課堂練習）"
+        },
+        {
+          "name": "Homework_1（demo later with Homework_2）",
+          "pages": "p.40",
+          "requirement": "Design particle effects such as fireworks, particles using canvas drawing. Particle can be any shape like circle, star, .. Path of particles can be affected by gravity or other force. Add forest as your background like lec03_Canvas for the Nature I.pptx. Please cite the source of reference."
+        }
+      ],
+      "issues": [
+        {
+          "pages": "p.4",
+          "type": "邏輯錯誤",
+          "description": "反彈條件 if (this.x > width || this.x < 0) 只看球心，球會有一半跑出畫布才反彈；應改為 this.x + this.r > width || this.x - this.r < 0（y 方向同理）。"
+        },
+        {
+          "pages": "p.4",
+          "type": "程式碼截斷",
+          "description": "Ball.move() 的 y 方向反彈判斷超出投影片底部，只看得到 if (this.y > height ‖ …，後半段需自行補完。"
+        },
+        {
+          "pages": "p.5, p.6, p.28, p.29",
+          "type": "隱含全域變數",
+          "description": "for (i = 0; …)、x = random(…)、color = …、seconds = …、minites = … 都沒有 let/var/const；在 <script type=\"module\">（例如 Vite 專案）或 strict mode 下會丟 ReferenceError。應加上 let/const。"
+        },
+        {
+          "pages": "p.21",
+          "type": "程式碼錯字",
+          "description": "document.getElementById(\"myCcanvas\") 多了一個 c，會回傳 null，下一行 getContext 直接報錯。"
+        },
+        {
+          "pages": "p.27",
+          "type": "複製貼上陷阱",
+          "description": "g.fillStyle = '#ﬀf ' 中的 ﬀ 是排版連字（ligature）且尾端有空白，直接從 PDF 複製會得到無效顏色，應寫 '#fff'。同頁 'rgb(30,30,120,0.5)' 用 rgb 帶四個參數，新版瀏覽器可接受，但傳統寫法應為 rgba。"
+        },
+        {
+          "pages": "p.28",
+          "type": "設計問題",
+          "description": "drawText 畫的是 0～11，12 點鐘位置顯示 0 而不是 12（講義文字承認畫 0～11）；真實時鐘需 i === 0 時顯示 12。"
+        },
+        {
+          "pages": "p.33",
+          "type": "狀態未還原",
+          "description": "Particle.draw() 設了 ctx.globalAlpha = this.alpha 卻沒還原，之後畫的火箭與半透明覆蓋都會被影響；應在畫完設回 1 或用 save/restore 包起來。"
+        },
+        {
+          "pages": "p.37",
+          "type": "邏輯錯誤",
+          "description": "正向 for 迴圈中 fireworks.splice(i, 1) 會跳過下一支煙火，應倒著跑；判斷是否結束只看 particles[0].alpha，應改為檢查所有粒子（particles.every(p => p.alpha <= 0)）。"
+        },
+        {
+          "pages": "p.35",
+          "type": "小問題",
+          "description": "Firework.draw() 在爆炸後仍會每格畫出火箭小圓點；且 vy 最大約 −3、lifespan 180 格，在 500px 畫布上可能飛出畫面才爆炸。"
+        },
+        {
+          "pages": "p.33, p.35, p.37",
+          "type": "複製貼上陷阱",
+          "description": "煙火程式碼以項目符號（•）逐行排版，直接複製會帶入 • 字元導致語法錯誤，需手動清除。"
+        },
+        {
+          "pages": "p.9",
+          "type": "說明不精確",
+          "description": "把 keydown 綁在 <button> 上，按鈕必須先取得焦點才會觸發；畫布遊戲通常綁在 window 或 document。"
+        },
+        {
+          "pages": "p.39",
+          "type": "說明不完整",
+          "description": "講義只給 v(n+1)=v(n)+a*t 公式與未加重力的 update()，要學生自行加入加速度（如 this.vy += this.gravity），且 friction 與重力的先後順序未說明。"
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "title": "Canvas for the Nature I（碎形與遞迴樹）",
+      "pages_total": 17,
+      "homework": [],
+      "issues": [
+        "p.4 大綱列出 Pythagorean Tree 與 Koch Curve，但講義共 17 頁只講到碎形圓、遞迴樹與森林，這兩個主題沒有內容。",
+        "p.5 骨架的 canvas 是 300×300，但 p.7–8 用 drawCircle(320, 180, 200) 與 strokeRect(0, 0, 640, 360)，照抄骨架會被裁切；canvas 需改成 640×360。",
+        "p.13 line() 裡寫 ctx.strokeStyle = this.color、主程式寫 this.ctx.rotate(...)，是從 class 版本搬來的殘留：this.color 是 undefined（設定會被忽略），this.ctx 在 module 或 strict mode 下會 TypeError；應改成 ctx.rotate 並傳入顏色參數。",
+        "p.13 line() 在 lineTo 後呼叫 closePath()，畫單一線段不需要（無害但多餘）。",
+        "p.17 標題寫 using class，但程式沒有 class；且呼叫 branch() 沒傳 len，len 會是 undefined → NaN，什麼都畫不出來，應為 branch(len)。",
+        "p.17 文字「數高」應為「樹高」。",
+        "p.10、p.15、p.16 主要是結果圖，沒有對應程式碼（樹幹粗細、角度變化需自己實作）。"
+      ]
+    },
+    {
+      "id": "L05",
+      "title": "Math for CG：線性代數",
+      "pages_total": 28,
+      "homework": [],
+      "issues": [
+        "p.5 矩陣乘法範例算錯：3×2 + 5×5 = 31，投影片寫 29（正確結果為 [[13, 9],[23, 31]]）。",
+        "p.17、p.20 PDF 字型問題：係數 α 顯示成箭頭符號（如「→1v1+→2v2+…=0 iff →1=→2=…=0」），應讀作 α1v1 + α2v2 + … = 0 iff α1 = α2 = … = 0。",
+        "p.15「Scale multiplication」應為 scalar multiplication（純量乘法）。",
+        "p.3–5、p.8 矩陣示意圖下標排版錯亂（出現 nnj、nnm 等），以通式 aij 理解即可。",
+        "講義沒有程式碼，也沒有作業要求；p.2 大綱的 Linear Transformation 只有 p.9 一頁旋轉矩陣，沒有縮放與平移（齊次座標）。"
+      ]
+    },
+    {
+      "id": "L06",
+      "title": "Three.js：3D 場景圖 API",
+      "pages_total": 45,
+      "homework": [
+        {
+          "name": "Homework_2",
+          "pages": "p.43",
+          "requirements": [
+            "使用 geometry 相關指令（如 BoxGeometry、ConeGeometry、SphereGeometry、CylinderGeometry、TorusGeometry 等）組合為一個簡單的三維機器人模型",
+            "請不要讀入外部模型檔案（如 obj 檔）來繪製機器人模型，而是使用項目 1 的指令來表現",
+            "建立一個點光源（PointLight）圍繞著機器人旋轉的動畫",
+            "Optional：請利用移動、旋轉、縮放指令，創作機器人動畫"
+          ],
+          "deadline": "11/13 demo Homework_1 與 Homework_2；demo 前請將 Homework_1 與 Homework_2 相關檔案壓縮後上傳雲端學院",
+          "related_cards": [
+            "L06-12"
+          ]
+        }
+      ],
+      "issues": [
+        "p.8、p.10 使用 https://cdn.skypack.dev/three@0.132.2 已失效；請改用 import map（例如 jsdelivr 的 three 與 three/addons/），OrbitControls 路徑改為 three/addons/controls/OrbitControls.js。three 0.132.2 也是 2021 年的舊版。",
+        "p.8 骨架寫 const renderer; const scene; const camera; 是語法錯誤（const 必須同時初始化），應改成 let 或直接 new 出物件。",
+        "p.27 renderer.add(camera) 是錯的：WebGLRenderer 沒有 add 方法。應為 scene.add(camera)（只有相機帶子物件時才需要），一般可省略。",
+        "p.28 <script https://cdn.jsdelivr.net/npm/three-orbitcontrols@2.102.1/OrbitControls.js> 缺少 src=，而且是非官方的舊套件，不能和 ES module 版 three 混用；請用官方 addons 匯入。",
+        "p.35 sphere.geometry.vertices / faces 與 p.24、p.44 的 Face3 屬於舊的 THREE.Geometry，r125 起已移除；現在 BufferGeometry 要用 geometry.attributes.position 與 geometry.index。",
+        "p.21 DirectionalLight 強度 3：在 r155 之後的物理光照單位下合理；但在講義用的 0.132.2 會偏亮。反過來，新版 PointLight 預設 decay = 2，HW2 的點光源強度要給大一些才看得到。",
+        "p.40 標題寫 WireframeGeometry，但程式其實是 MeshBasicMaterial({ wireframe: true })；WireframeGeometry 是另一個需搭配 LineSegments 的類別。另外半徑 100 的球配上前面 far = 5、z = 2 的相機會看不到，需調整相機。",
+        "p.12 aspect = 2 寫死，要等 p.30–32 的響應式寫法才會修正。",
+        "p.41 材質清單少了常用的 MeshStandardMaterial / MeshPhysicalMaterial（有一個空白項目）。"
+      ]
+    },
+    {
+      "id": "L06F",
+      "title": "Fireworks with three.js",
+      "pages_total": 12,
+      "homework": [],
+      "issues": [
+        "p.4 使用 https://cdn.skypack.dev/three@0.132.2 已失效，請改用 import map 或 npm；另外 OrbitControls 有匯入但沒使用。",
+        "p.5 THREE.PlaneBufferGeometry 在 r125 起標為過時、r144 已移除，新版請改用 PlaneGeometry。",
+        "p.11 在由前往後的 for 迴圈中 fireworks.splice(i, 1) 會跳過下一個元素；應由後往前迴圈或 splice 後 i--。",
+        "p.11 註解說刪除資料可避免記憶體增加，但 splice 只從陣列移除，球體 Mesh 仍留在 scene 裡（只是透明），geometry/material 也沒 dispose，場景物件數會一直增加；需 scene.remove(mesh) 並呼叫 geometry.dispose()、material.dispose()。",
+        "p.6、p.8 每個粒子都 new 一個 SphereGeometry 與材質，效率差；可共用同一個 geometry。",
+        "p.12 註解說 three.js 的 color 只接受 0～255 整數所以要 Math.round，不完全正確：THREE.Color 是解析 CSS 'rgb()' 字串；也可直接用 new THREE.Color(Math.random(), Math.random(), Math.random()) 或 setHSL。"
+      ]
+    },
+    {
+      "id": "L07",
+      "title": "3D 變換（3D Transformation）",
+      "pages_total": 31,
+      "homework": [
+        "p.31 LAB：Create an animation — A point light at center of sun、Earth rotate around sun、Moon rotate around earth（以 p.30 的 sun/earth/moon 場景圖程式為基礎）"
+      ],
+      "issues": [
+        "p.6：把 Unreal Engine 列為右手座標系有誤，UE 實際上是左手系、Z 軸朝上。",
+        "p.3：「Sheer Object」應為 Shear；這頁項目排版錯亂（Object Space、World Space、Camera Space 被拆開）。",
+        "p.20–23：PDF 轉檔後 θ 與矩陣括號的字型損壞，變成警告、飛機等圖示，Rx、Ry、縮放、錯切矩陣在 PDF 中難以閱讀；建議改看 pptx，或對照 lec08 Pipeline p.24 的清楚版本。",
+        "p.30：SphereBufferGeometry、PlaneBufferGeometry 已在 three.js r125 改名、r144 移除，新版要改用 SphereGeometry、PlaneGeometry；程式碼也用了舊式 var。",
+        "p.30：earth.localToWorld(moon.position) 會直接改寫 moon.position（變成 (9,1,0)），之後月球的位置會亂掉；應改用 earth.localToWorld(moon.position.clone()) 或 moon.getWorldPosition(new THREE.Vector3())。",
+        "p.29：投影片上的矩陣是數學（列優先）寫法，但 three.js 的 Matrix4.elements 是 column-major，console.log 時平移量會出現在 index 12–14，容易看錯。"
+      ]
+    },
+    {
+      "id": "L08P",
+      "title": "電腦圖學管線與算繪技術",
+      "pages_total": 28,
+      "homework": [],
+      "issues": [
+        "p.10：glTexGeni(GL_SPHERE_MAP) 是舊版 OpenGL 固定管線 API，WebGL 和 three.js 都沒有；three.js 要改用 envMap、scene.environment 或 CubeCamera。",
+        "p.20–22：GPU 硬體資料停在 2001–2003 年（ATI 已併入 AMD，SGI 已退出市場），而且 p.22 表格中 SGI IR 的 Pixels/sec 欄位是空白。",
+        "p.23–27：管線把 Lighting 放在 Projection 之前，這是舊式固定功能、逐頂點的管線；現代 WebGL 是可程式化的 vertex／fragment shader，光照多在 fragment shader 計算（lec09 p.18 才是新式畫法）。另外 Clipping 沒有專頁說明，Projection 頁的 Step 1 其實是「世界→相機」的觀看變換，並不是投影。",
+        "這份講義只有圖、沒有文字敘述的頁面很多（p.2–15、p.20、p.23–27），內容由投影片圖片判讀。"
+      ]
+    },
+    {
+      "id": "L08L",
+      "title": "光照與著色（Lighting and Shading）",
+      "pages_total": 42,
+      "homework": [],
+      "issues": [
+        "p.7–8：投影片範例 PointLight(0xff0000, 1, 100) 放在 (50,50,50)。three.js r155 起預設採物理正確光照（decay=2，intensity 單位改為 candela），r165 更移除了 useLegacyLights，照原參數場景幾乎全黑，intensity 要調高很多（或把 decay 設為 0）；AmbientLight、DirectionalLight 的亮度也會比舊截圖暗。",
+        "p.32：把 ks 標成「absorption coef」不精確，ks 是鏡面反射係數（反射比例），不是吸收係數。",
+        "p.33–34：圖表 x 軸的 φ 轉檔後變成警告圖示；p.34 把指數 α 寫成 a。",
+        "p.17：「Phong shading（approximating global effects）」把 Phong 反射模型與 Phong shading（逐像素內插法線）兩個概念混在一起；真正用來近似全域效果的其實是環境光項。",
+        "p.36：衰減公式 1/(a+bd+cd²) 是舊版 OpenGL 固定管線的形式；three.js 改用 distance 加上 decay（物理模式下是平方反比加平滑截斷）。",
+        "p.39：three.js r151 起 MeshLambertMaterial 已改為逐像素計算，不再是 Gouraud 逐頂點著色，不能直接拿來示範 per-vertex lighting。",
+        "p.4、p.12、p.18、p.25、p.26 是章節標題頁或純圖頁，文字很少。"
+      ]
+    },
+    {
+      "id": "L09",
+      "title": "觀看與投影（Viewing and Projection）",
+      "pages_total": 34,
+      "homework": [],
+      "issues": [
+        "p.28 的透視投影矩陣（第三列為 zFar/(zFar−zNear)、zNear·zFar/(zFar−zNear)）把 z 映射到 2×2×1 的 clip volume（z 範圍 [−1,0]），與 p.29 的 OpenGL 形式 −(f+n)/(f−n)、−2fn/(f−n)（z 範圍 [−1,1]），以及 p.19「邊長 2 的立方體」不一致；WebGL 與 three.js 用的是 p.29 的形式。",
+        "p.23：u = v_n × up 中的 v_n 是觀看方向（等於 −n），符號容易和 n 搞混；如果誤算成 n × up，u 會左右顛倒。Angel 課本的寫法是 u = up × n、v = n × u。",
+        "p.31 與 p.32 的參數順序不同：three.js OrthographicCamera 是 (left, right, top, bottom, near, far)，而 p.32 的 frustum 是 (left, right, bottom, top, near, far)，容易混淆。p.31 的 near 說明文字也和上一行重疊。",
+        "p.29：除以 w 之後得到的其實是正規化裝置座標（NDC），要再經過 viewport 變換才是真正的螢幕座標，投影片直接標成 Image (screen) space。",
+        "錯字：p.13「Varnishing Point」應為 Vanishing；p.22「Roate」應為 Rotate；p.17「時機在在移動所有的物件後」應是「實際上是在移動所有物件」之意。",
+        "p.19：「Default projection matrix is」後面的內容在 PDF 中被截斷。",
+        "p.34 只附上 threejs.org/examples/#webgl_camera 範例連結，沒有明確的作業要求。"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "L00-01",
+      "lecture": "L00",
+      "level": "V0",
+      "track": "入門",
+      "title": "什麼是電腦圖學",
+      "body": "電腦圖學是用電腦建立、操作與顯示視覺內容的領域，涵蓋 2D/3D 圖形、動畫、影像處理與 VR，應用於電影、遊戲、UI、科學視覺化與工程模擬。",
+      "pages": "p.2–4",
+      "practice": "列出三個你日常會碰到的電腦圖學應用，並猜它是 2D 還是 3D。",
+      "status": "⬜",
+      "prereq": []
+    },
+    {
+      "id": "L00-02",
+      "lecture": "L00",
+      "level": "V0",
+      "track": "入門",
+      "title": "課程目標與九單元大綱",
+      "body": "目標是學會 2D/3D 圖學基礎，並在 HTML5 瀏覽器裡做出互動圖形；大綱從 Web 2D（CSS、SVG、Canvas）一路走到 Three.js、3D 變換、觀看、光影與貼圖。",
+      "pages": "p.5–7",
+      "practice": "對照 docs/ 內的講義檔名，把九個大綱單元各配到一份講義。",
+      "status": "⬜",
+      "prereq": [
+        "L00-01"
+      ]
+    },
+    {
+      "id": "L00-03",
+      "lecture": "L00",
+      "level": "V0",
+      "track": "入門",
+      "title": "先備能力",
+      "body": "需要會 JavaScript 程式設計、基本資料結構與簡單線性代數；線性代數是後面 2D/3D 變換矩陣的基礎。",
+      "pages": "p.10",
+      "practice": "自我檢查：能否手算一個 2×2 矩陣乘以向量？不行就先預習 lec05 Math for CG。",
+      "status": "⬜",
+      "prereq": [
+        "L00-02"
+      ]
+    },
+    {
+      "id": "L00-04",
+      "lecture": "L00",
+      "level": "V0",
+      "track": "入門",
+      "title": "作品範例一覽",
+      "body": "Programming & Design 頁展示本課會做的作品類型：類比時鐘、行星、碎形樹、Sierpinski 三角形、Mandelbrot 集合、太陽系，讓你先看到終點長什麼樣子。",
+      "pages": "p.9",
+      "practice": "從六個範例中挑一個，寫下你猜它需要哪些技術（Canvas、遞迴、three.js…）。",
+      "status": "⬜",
+      "prereq": [
+        "L00-02"
+      ]
+    },
+    {
+      "id": "L00-05",
+      "lecture": "L00",
+      "level": "V0",
+      "track": "入門",
+      "title": "3D 模型與動畫資料",
+      "body": "以 Unity 專案示意：角色模型以 T-pose 匯入，動畫（Idle、Walk）是另外的動畫資料檔套到模型上，說明模型與動作是分開的資產。",
+      "pages": "p.17",
+      "practice": "",
+      "status": "⬜",
+      "prereq": [
+        "L00-04"
+      ]
+    },
+    {
+      "id": "L00-06",
+      "lecture": "L00",
+      "level": "V0",
+      "track": "入門",
+      "title": "評分與工作日誌",
+      "body": "工作日誌占 60~80%、作業 demo 占 20~40%；每兩週交一份 weekN-M_yourname.pdf，含練習清單、程式、成果、心得。",
+      "pages": "p.11–13",
+      "practice": "建立 week1-2_yourname.pdf 的四段骨架（練習清單／程式／成果／心得）。",
+      "status": "⬜",
+      "prereq": [
+        "L00-02"
+      ]
+    },
+    {
+      "id": "L00-07",
+      "lecture": "L00",
+      "level": "V0",
+      "track": "入門",
+      "title": "作業 Demo 與 AI",
+      "body": "作業必須在課堂上 demo；若用 AI 工具輔助寫程式，必須說明每一段落的功能與意義，這是評分重點之一。",
+      "pages": "p.13–14",
+      "practice": "拿一段 AI 產生的 Canvas 程式，逐段寫出一句中文說明它在做什麼。",
+      "status": "⬜",
+      "prereq": [
+        "L00-06"
+      ]
+    },
+    {
+      "id": "L00-08",
+      "lecture": "L00",
+      "level": "V0",
+      "track": "入門",
+      "title": "教材與前兩週進度",
+      "body": "教科書為 Edward Angel《Interactive Computer Graphics with WebGL》；第 1 週讀第一章（定義、應用、歷史、成像與基本架構），第 2 週進入 HTML5、CSS、Canvas、JavaScript。",
+      "pages": "p.8, p.15–16, p.18",
+      "practice": "裝好 VS Code，開一個空白 HTML 檔，準備進入 lec01。",
+      "status": "⬜",
+      "prereq": [
+        "L00-02"
+      ]
+    },
+    {
+      "id": "L01-01",
+      "lecture": "L01",
+      "level": "V0",
+      "track": "2D Canvas",
+      "title": "網頁繪圖四大技術",
+      "body": "網頁上畫圖有 Canvas（JS 點陣繪圖）、SVG（可縮放向量圖）、WebGL（GPU 3D）與 CSS 3D 變換動畫；選對技術決定之後的寫法，HW1 用 Canvas、HW2 用 WebGL。",
+      "pages": "p.2–3",
+      "practice": "用一句話分別說明 Canvas 與 SVG 放大後畫質差在哪裡。",
+      "status": "⬜",
+      "prereq": []
+    },
+    {
+      "id": "L01-02",
+      "lecture": "L01",
+      "level": "V1",
+      "track": "2D Canvas",
+      "title": "HTML5 樣板與分工",
+      "body": "網頁由 HTML（結構）、CSS（樣式）、JavaScript（行為）組成；用 VS Code 寫出含 <!DOCTYPE html>、<head>、<style>、<script>、<body> 的標準樣板是所有 Lab 的起點。",
+      "pages": "p.4–7",
+      "practice": "照 p.6 樣板建一個 HTML，放入 <h1>、<p>、<img>、<a>、<ul> 各一個。",
+      "status": "⬜",
+      "prereq": [
+        "L01-01"
+      ]
+    },
+    {
+      "id": "L01-03",
+      "lecture": "L01",
+      "level": "V1",
+      "track": "2D Canvas",
+      "title": "CSS 選擇器與寫法",
+      "body": "CSS 描述 HTML 元素如何顯示；用元素選擇器 div、id 選擇器 #id、class 選擇器 .center 指定樣式，可寫在 <style>（internal）或 style 屬性（inline）。",
+      "pages": "p.8–14",
+      "practice": "同一個 <p> 同時套 element、class、id 三種選擇器的不同顏色，觀察誰勝出。",
+      "status": "⬜",
+      "prereq": [
+        "L01-02"
+      ]
+    },
+    {
+      "id": "L01-04",
+      "lecture": "L01",
+      "level": "V2",
+      "track": "three.js / 3D",
+      "title": "CSS3 3D 變換",
+      "body": "CSS3 提供 rotateX/Y/Z、translate3d、scale3d、rotate3d 等函式，不寫 WebGL 也能讓元素在 3D 空間翻轉，是理解 3D 變換的直覺入門。",
+      "pages": "p.9, p.15–16",
+      "practice": "對一個 div 加 transform: rotateY(45deg)，再加 perspective 看差別。",
+      "status": "⬜",
+      "prereq": [
+        "L01-03"
+      ]
+    },
+    {
+      "id": "L01-05",
+      "lecture": "L01",
+      "level": "V1",
+      "track": "2D Canvas",
+      "title": "SVG 向量圖與動畫",
+      "body": "SVG 用標籤描述圖形，與解析度無關、每個圖形都是 DOM 元素，可用 getAttribute/setAttribute 改屬性做互動，或用 <animate attributeName=\"cx\"> 做宣告式動畫。",
+      "pages": "p.17–19",
+      "practice": "照 p.19 讓紅色圓在 10 秒內從左移到右，再改成移動 cy。",
+      "status": "⬜",
+      "prereq": [
+        "L01-02"
+      ]
+    },
+    {
+      "id": "L01-06",
+      "lecture": "L01",
+      "level": "V1",
+      "track": "2D Canvas",
+      "title": "DOM 與 JS 取元素",
+      "body": "瀏覽器把網頁載入成 DOM 樹，JS 用 document.getElementById() 取得元素才能操作它；Canvas 繪圖的第一步就是用它拿到 <canvas>。",
+      "pages": "p.20–22",
+      "practice": "用 getElementById 取得一個按鈕，按下時跳出 alert、prompt、confirm 各一次。",
+      "status": "⬜",
+      "prereq": [
+        "L01-02"
+      ]
+    },
+    {
+      "id": "L01-07",
+      "lecture": "L01",
+      "level": "V1",
+      "track": "2D Canvas",
+      "title": "Canvas 起手式",
+      "body": "在 HTML 放 <canvas id width height>，再用 canvas.getContext(\"2d\") 取得繪圖物件 ctx；之後所有畫圖指令都透過 ctx 呼叫。",
+      "pages": "p.23–25",
+      "practice": "建一個 500×300、有黑色邊框的 canvas，並在 console 印出 ctx。",
+      "status": "✅",
+      "prereq": [
+        "L01-06"
+      ]
+    },
+    {
+      "id": "L01-08",
+      "lecture": "L01",
+      "level": "V1",
+      "track": "2D Canvas",
+      "title": "畫文字與矩形",
+      "body": "用 font、fillStyle 設樣式，fillText/strokeText(text, x, y) 畫字；fillRect/strokeRect/clearRect(x, y, w, h) 直接畫或清除矩形，不需 beginPath。座標原點在左上角、y 往下。",
+      "pages": "p.26–27",
+      "practice": "畫一個紅色實心矩形，中間挖一塊 clearRect，再在上方寫你的名字。",
+      "status": "✅",
+      "prereq": [
+        "L01-07"
+      ]
+    },
+    {
+      "id": "L01-09",
+      "lecture": "L01",
+      "level": "V2",
+      "track": "2D Canvas",
+      "title": "路徑：線與圓弧",
+      "body": "路徑流程是 beginPath → moveTo/lineTo/arc → stroke/fill；arc(x, y, r, start, end, anticlockwise) 的角度用弧度（整圓 2*Math.PI），忘了 beginPath 會把前後圖形連在一起。",
+      "pages": "p.28–30",
+      "practice": "照 p.30 畫笑臉，再把嘴巴改成哭臉（改 start/end 或 anticlockwise）。",
+      "status": "✅",
+      "prereq": [
+        "L01-08"
+      ]
+    },
+    {
+      "id": "L01-10",
+      "lecture": "L01",
+      "level": "V2",
+      "track": "2D Canvas",
+      "title": "線性與放射漸層",
+      "body": "createLinearGradient(x0,y0,x1,y1) 與 createRadialGradient(x0,y0,r0,x1,y1,r1) 建立漸層物件，用 addColorStop(位置, 顏色) 加色標後指定給 fillStyle；漸層座標是畫布座標。",
+      "pages": "p.31–32",
+      "practice": "做一個由深藍到橘的夜空線性漸層背景，再用放射漸層畫一顆發光月亮。",
+      "status": "✅",
+      "prereq": [
+        "L01-08"
+      ]
+    },
+    {
+      "id": "L01-11",
+      "lecture": "L01",
+      "level": "V2",
+      "track": "2D Canvas",
+      "title": "drawImage 貼圖",
+      "body": "drawImage(img, x, y) 把圖片、canvas 或影片畫進畫布；加 width/height 可縮放，加 sx, sy, swidth, sheight 可先裁切來源，是做精靈圖與背景的基礎。",
+      "pages": "p.33–34",
+      "practice": "載入一張圖，只裁出左上 1/4 並放大到整個畫布。",
+      "status": "⬜",
+      "prereq": [
+        "L01-07"
+      ]
+    },
+    {
+      "id": "L01-12",
+      "lecture": "L01",
+      "level": "V3",
+      "track": "2D Canvas",
+      "title": "Lab：自由創作",
+      "body": "把文字、矩形、路徑、漸層、圖片組合成一張有趣的圖，是第一次自己組合 Canvas API。",
+      "pages": "p.35",
+      "practice": "畫一張夜景：漸層天空、月亮、20 顆星、兩座山、標題文字。",
+      "status": "✅",
+      "prereq": [
+        "L01-09",
+        "L01-10",
+        "L01-11"
+      ]
+    },
+    {
+      "id": "L02-01",
+      "lecture": "L02",
+      "level": "V1",
+      "track": "2D Canvas",
+      "title": "rAF 動畫迴圈",
+      "body": "動畫就是每一格「clearRect 清畫面 → 畫出物件 → 更新位置」，最後呼叫 window.requestAnimationFrame(render) 約 1/60 秒後再跑一次；不清畫面就會留下殘影。",
+      "pages": "p.5–6",
+      "practice": "把 clearRect 那行註解掉，觀察殘影效果，再改回來。",
+      "status": "✅",
+      "prereq": [
+        "L01-09"
+      ]
+    },
+    {
+      "id": "L02-02",
+      "lecture": "L02",
+      "level": "V2",
+      "track": "2D Canvas",
+      "title": "Ball 類別與邊界反彈",
+      "body": "用 class Ball 把 x, y, r, color, dx, dy 和 draw()/move() 包在一起，再用陣列 balls.push(new Ball(...)) 管理多顆球；碰到邊緣就把 dx 或 dy 變號達成反彈。",
+      "pages": "p.2–5, p.7",
+      "practice": "Lab（p.7）：增加球的數量、加大球與球的大小差異、讓球的邊緣（不是球心）碰到邊線就反彈。",
+      "status": "✅",
+      "prereq": [
+        "L02-01"
+      ]
+    },
+    {
+      "id": "L02-03",
+      "lecture": "L02",
+      "level": "V2",
+      "track": "2D Canvas",
+      "title": "滑鼠與鍵盤事件",
+      "body": "element.addEventListener(event, function) 監聽 click、mouseover、mouseout、keydown、keyup 等事件，事件發生時執行指定函式，讓畫面能回應使用者。",
+      "pages": "p.8–9",
+      "practice": "在彈跳球畫布上點一下就在滑鼠位置新增一顆球；按空白鍵暫停動畫。",
+      "status": "✅",
+      "prereq": [
+        "L01-06"
+      ]
+    },
+    {
+      "id": "L02-04",
+      "lecture": "L02",
+      "level": "V3",
+      "track": "數學",
+      "title": "線性變換與基本變換",
+      "body": "旋轉、縮放、錯切滿足 T(αu+βv)=αT(u)+βT(v)，可寫成 2×2 矩陣乘法，例如旋轉 [[cosθ, −sinθ],[sinθ, cosθ]]；這些變換都可逆。",
+      "pages": "p.10–15",
+      "practice": "手算點 (1, 0) 旋轉 90° 與 x 方向縮放 2 倍後的座標。",
+      "status": "🟡",
+      "prereq": []
+    },
+    {
+      "id": "L02-05",
+      "lecture": "L02",
+      "level": "V4",
+      "track": "數學",
+      "title": "齊次座標與組合變換",
+      "body": "平移不是線性變換，無法用 2×2 矩陣表示；把 (x, y) 擴成 (x, y, 1) 後用 3×3 矩陣即可表示平移，組合變換 T1(T2(T3(P))) 就變成矩陣連乘，而且順序不能交換。",
+      "pages": "p.16–18, p.20",
+      "practice": "寫出 translate(100,0) 再 rotate(90°) 的 3×3 矩陣乘積，和反過來的順序比較結果。",
+      "status": "🟡",
+      "prereq": [
+        "L02-04"
+      ]
+    },
+    {
+      "id": "L02-06",
+      "lecture": "L02",
+      "level": "V2",
+      "track": "2D Canvas",
+      "title": "Canvas 平移旋轉縮放",
+      "body": "ctx.translate(dx,dy)、ctx.rotate(rad)、ctx.scale(sx,sy) 改的是整個座標系而非圖形本身；rotate 繞原點轉，scale(-1,1) 可做左右鏡射。",
+      "pages": "p.19–21",
+      "practice": "照 p.19 先 translate(100,100) 再 rotate(Math.PI/6)，然後把兩行順序對調看差別。",
+      "status": "✅",
+      "prereq": [
+        "L01-08",
+        "L02-04"
+      ]
+    },
+    {
+      "id": "L02-07",
+      "lecture": "L02",
+      "level": "V3",
+      "track": "2D Canvas",
+      "title": "save/restore",
+      "body": "ctx.save() 把目前變換與樣式推進堆疊，ctx.restore() 再彈回來；包住每個子物件，兄弟物件的變換就不會互相干擾，形成樹狀的場景圖（scene graph）。",
+      "pages": "p.22–25",
+      "practice": "照 p.22 畫紅、藍、綠三個矩形，故意拿掉一組 save/restore，觀察綠色矩形跑到哪。",
+      "status": "✅",
+      "prereq": [
+        "L02-06",
+        "L02-05"
+      ]
+    },
+    {
+      "id": "L02-08",
+      "lecture": "L02",
+      "level": "V3",
+      "track": "2D Canvas",
+      "title": "時鐘：變換順序實戰",
+      "body": "用 setInterval 每秒重畫；先 translate 到中心，再對每個數字 rotate(π/6·i) 後 translate(0, −0.85r)，指針角度為秒×6°、分×6°、時%12×30°，完整練到變換順序與 save/restore。",
+      "pages": "p.26–29",
+      "practice": "回答講義問題：若先 translate 再 rotate，數字會怎樣？實際改程式驗證，並把 0 改顯示成 12。",
+      "status": "✅",
+      "prereq": [
+        "L02-07",
+        "L01-10"
+      ]
+    },
+    {
+      "id": "L02-09",
+      "lecture": "L02",
+      "level": "V3",
+      "track": "2D Canvas",
+      "title": "煙火粒子類別",
+      "body": "Firework 是向上飛的火箭，lifespan 歸零時 explode() 產生 50 個 Particle；每個粒子每格 v *= friction、位置 += v、alpha -= 0.01，模擬飛散後淡出。",
+      "pages": "p.30–36",
+      "practice": "把粒子數改成 100、friction 改成 0.95，觀察爆炸範圍變化；試把 fill() 改成 stroke()。",
+      "status": "✅",
+      "prereq": [
+        "L02-02"
+      ]
+    },
+    {
+      "id": "L02-10",
+      "lecture": "L02",
+      "level": "V3",
+      "track": "2D Canvas",
+      "title": "煙火主迴圈與拖尾",
+      "body": "animate() 每格先用 rgba(0,0,0,0.1) 半透明黑覆蓋畫面（取代 clearRect）產生拖尾，再更新並繪製每支煙火，以 1.5% 機率發射新煙火，粒子消失後用 splice 從陣列移除。",
+      "pages": "p.37–38",
+      "practice": "把覆蓋透明度從 0.1 改成 0.3 與 0.03，比較拖尾長短。",
+      "status": "✅",
+      "prereq": [
+        "L02-09",
+        "L02-01"
+      ]
+    },
+    {
+      "id": "L02-11",
+      "lecture": "L02",
+      "level": "V4",
+      "track": "數學",
+      "title": "加入重力",
+      "body": "依牛頓力學 f = ma，以 v(n+1) = v(n) + a·t、p(n+1) = p(n) + v·t 逐格積分；在粒子 update() 加上 this.vy += gravity，粒子就會呈拋物線落下。",
+      "pages": "p.39",
+      "practice": "替 Particle 加 gravity 屬性（例如 0.05），比較有無重力的煙火軌跡。",
+      "status": "✅",
+      "prereq": [
+        "L02-09",
+        "L02-05"
+      ]
+    },
+    {
+      "id": "L02-12",
+      "lecture": "L02",
+      "level": "V5",
+      "track": "2D Canvas",
+      "title": "HW1 粒子特效",
+      "body": "整合粒子系統、受力路徑與森林背景，做出自己設計的煙火或粒子特效，與 HW2 一起 demo。",
+      "pages": "p.40",
+      "practice": "先做「星形粒子 + 重力 + 靜態森林背景」的最小版本，再逐步加特效。",
+      "status": "✅",
+      "prereq": [
+        "L02-10",
+        "L02-11",
+        "L02-07",
+        "L03-09"
+      ]
+    },
+    {
+      "id": "L03-01",
+      "lecture": "L03",
+      "level": "V0",
+      "track": "2D Canvas",
+      "title": "碎形：無限自相似",
+      "body": "碎形在任何尺度下看起來都相似，雲、山脈、海岸線、花椰菜都有這種結構；它是用簡單規則反覆套用產生複雜自然圖形的基礎（如 Mandelbrot set）。",
+      "pages": "p.2–4",
+      "practice": "找三個生活中的碎形例子，指出哪一部分和整體相似。",
+      "status": "✅",
+      "prereq": []
+    },
+    {
+      "id": "L03-02",
+      "lecture": "L03",
+      "level": "V1",
+      "track": "2D Canvas",
+      "title": "Canvas 骨架與 ctx",
+      "body": "每個 Canvas 程式都從 <canvas> 標籤、getElementById 取元素、getContext('2d') 取繪圖上下文開始，之後所有繪圖都透過 ctx 呼叫。",
+      "pages": "p.5",
+      "practice": "自己打一份 640×360、帶黑框的 canvas 骨架。",
+      "status": "✅",
+      "prereq": [
+        "L01-07"
+      ]
+    },
+    {
+      "id": "L03-03",
+      "lecture": "L03",
+      "level": "V1",
+      "track": "2D Canvas",
+      "title": "arc 畫圓與路徑",
+      "body": "ctx.beginPath() → ctx.arc(x, y, r, 0, 2*Math.PI) → ctx.stroke() 是畫一個圓的固定三步；包成 drawCircle(x, y, r) 函式後，才能在左右兩側以 r/2 再畫小圓。",
+      "pages": "p.7–8",
+      "practice": "把 drawCircle 改成畫上下兩個小圓。",
+      "status": "✅",
+      "prereq": [
+        "L03-02"
+      ]
+    },
+    {
+      "id": "L03-04",
+      "lecture": "L03",
+      "level": "V2",
+      "track": "2D Canvas",
+      "title": "遞迴：終止條件＋自我呼叫",
+      "body": "drawCircle 在 r > 2 時呼叫自己 drawCircle(x ± r, y, r/2)，形成碎形圓；終止條件是遞迴不會無限執行的關鍵，少了它會 stack overflow。",
+      "pages": "p.6, p.9",
+      "practice": "把終止條件改成 r > 20 和 r > 0.5，比較圓的數量與速度。",
+      "status": "✅",
+      "prereq": [
+        "L03-03",
+        "L03-01"
+      ]
+    },
+    {
+      "id": "L03-05",
+      "lecture": "L03",
+      "level": "V2",
+      "track": "2D Canvas",
+      "title": "碎形圓加色彩變化",
+      "body": "在遞迴裡改 ctx.strokeStyle（或填色）讓不同層的圓呈現不同顏色，同一個遞迴結構就能做出完全不同的圖樣。",
+      "pages": "p.9–10",
+      "practice": "讓顏色隨半徑 r 漸變（大圓深、小圓淺）。",
+      "status": "✅",
+      "prereq": [
+        "L03-04"
+      ]
+    },
+    {
+      "id": "L03-06",
+      "lecture": "L03",
+      "level": "V3",
+      "track": "2D Canvas",
+      "title": "座標系跟著樹枝走",
+      "body": "先 translate 把原點搬到樹根，每畫一根樹枝就 translate(0, -len) 搬到枝頭，再用 save → rotate(±θ) → 畫 → restore 畫左右兩枝；restore 讓兩枝都從同一個分岔點出發。",
+      "pages": "p.11–13",
+      "practice": "不用遞迴，手動畫出兩層的 Y 字樹。",
+      "status": "✅",
+      "prereq": [
+        "L03-02",
+        "L02-07"
+      ]
+    },
+    {
+      "id": "L03-07",
+      "lecture": "L03",
+      "level": "V3",
+      "track": "2D Canvas",
+      "title": "branch 遞迴樹",
+      "body": "branch(len) 畫一段樹幹、移到頂端、len *= 0.66，若 len > 2 就分別旋轉 ±θ 再呼叫 branch(len)；把 L03-06 的兩層手動版本變成無限分岔的樹。",
+      "pages": "p.14",
+      "practice": "把縮短比例 0.66 改成 0.75，算算最多幾層並觀察效能。",
+      "status": "✅",
+      "prereq": [
+        "L03-04",
+        "L03-06"
+      ]
+    },
+    {
+      "id": "L03-08",
+      "lecture": "L03",
+      "level": "V3",
+      "track": "2D Canvas",
+      "title": "樹枝粗細與角度變化",
+      "body": "讓線寬隨 len 變化（樹幹粗、樹梢細），左右角度加入不同值或隨機量，樹就從對稱的幾何圖案變得像自然生長的樹。",
+      "pages": "p.15–16",
+      "practice": "線寬設為 len * 0.1，左右角度各加 ±10° 隨機。",
+      "status": "✅",
+      "prereq": [
+        "L03-07"
+      ]
+    },
+    {
+      "id": "L03-09",
+      "lecture": "L03",
+      "level": "V4",
+      "track": "2D Canvas",
+      "title": "森林：迴圈＋隨機＋class",
+      "body": "用 for 迴圈種多棵樹，每棵重置起點，並用 Math.random() 改變樹高、顏色、角度與粗細；投影片標題建議把一棵樹包成 class。",
+      "pages": "p.17",
+      "practice": "寫 Tree class（x, len, theta, color），畫 10 棵大小不同的樹。",
+      "status": "✅",
+      "prereq": [
+        "L03-08"
+      ]
+    },
+    {
+      "id": "L05-01",
+      "lecture": "L05",
+      "level": "V0",
+      "track": "數學",
+      "title": "矩陣表示與加減",
+      "body": "A(n×m) 有 n 列 m 行，aij 是第 i 列第 j 行；加減要兩矩陣形狀相同，逐元素運算 Cij = aij ± bij。",
+      "pages": "p.3–4",
+      "practice": "手算 [[2,1],[3,5]] + [[6,2],[1,5]]。",
+      "status": "✅",
+      "prereq": []
+    },
+    {
+      "id": "L05-02",
+      "lecture": "L05",
+      "level": "V2",
+      "track": "數學",
+      "title": "矩陣乘法：列·行",
+      "body": "A(n×m)·B(m×p) = C(n×p)，Cij = Σk aik·bkj（A 的第 i 列內積 B 的第 j 行）；圖學中所有變換的組合都靠它，且一般不能交換順序。",
+      "pages": "p.5",
+      "practice": "手算 [[2,1],[3,5]]·[[6,2],[1,5]]，並和講義答案比對（右下角應為 31）。",
+      "status": "✅",
+      "prereq": [
+        "L05-01"
+      ]
+    },
+    {
+      "id": "L05-03",
+      "lecture": "L05",
+      "level": "V1",
+      "track": "數學",
+      "title": "單位矩陣與反矩陣",
+      "body": "A·I = I·A = A；反矩陣滿足 A·A⁻¹ = I，A 必須是方陣且 det(A) ≠ 0。反矩陣代表「把變換做回去」。",
+      "pages": "p.6–7",
+      "practice": "驗證 2×2 旋轉矩陣 R(θ) 乘 R(−θ) 等於 I。",
+      "status": "⬜",
+      "prereq": [
+        "L05-02"
+      ]
+    },
+    {
+      "id": "L05-04",
+      "lecture": "L05",
+      "level": "V2",
+      "track": "數學",
+      "title": "轉置",
+      "body": "C = Aᵀ 即 Cij = Aji（列行互換）；(Aᵀ)ᵀ = A、(AB)ᵀ = BᵀAᵀ。向量也能寫成直行矩陣再轉置成橫列 vᵀ = [xa ya za]。",
+      "pages": "p.8, p.14",
+      "practice": "手算 [[1,2,3],[4,5,6]] 的轉置。",
+      "status": "✅",
+      "prereq": [
+        "L05-02"
+      ]
+    },
+    {
+      "id": "L05-05",
+      "lecture": "L05",
+      "level": "V4",
+      "track": "數學",
+      "title": "旋轉矩陣",
+      "body": "2D 旋轉 R(θ) = [[cosθ, −sinθ],[sinθ, cosθ]]，把 (1,0) 轉到 (cosθ, sinθ)、(0,1) 轉到 (−sinθ, cosθ)；而 R(θ)⁻¹ = R(−θ) = R(θ)ᵀ。canvas 的 rotate 與 three.js 的 rotation 背後都是它。",
+      "pages": "p.7, p.9",
+      "practice": "推導：為什麼矩陣的兩個直行剛好是基底向量旋轉後的位置？",
+      "status": "✅",
+      "prereq": [
+        "L05-02",
+        "L05-03",
+        "L05-09",
+        "L02-04"
+      ]
+    },
+    {
+      "id": "L05-06",
+      "lecture": "L05",
+      "level": "V0",
+      "track": "數學",
+      "title": "向量：大小與方向",
+      "body": "向量有方向與大小兩個屬性（如力、速度），PQ = Q − P；長度 ‖v‖ = √(x² + y² + z²)。",
+      "pages": "p.10–11",
+      "practice": "算 P=(1,2,3) 到 Q=(4,6,3) 的向量與長度。",
+      "status": "✅",
+      "prereq": []
+    },
+    {
+      "id": "L05-07",
+      "lecture": "L05",
+      "level": "V1",
+      "track": "數學",
+      "title": "向量加減與純量乘法",
+      "body": "V ± W 逐分量加減（頭尾相接），αV = (αx, αy) 縮放長度，−v 是大小相同方向相反的反向量；粒子位置更新 pos += vel 就是向量加法。",
+      "pages": "p.12–13",
+      "practice": "在方格紙上畫 v=(2,1)、w=(1,3)，作出 v+w 與 v−w。",
+      "status": "✅",
+      "prereq": [
+        "L05-06"
+      ]
+    },
+    {
+      "id": "L05-08",
+      "lecture": "L05",
+      "level": "V2",
+      "track": "數學",
+      "title": "線性獨立與相依",
+      "body": "若 α1v1 + … + αnvn = 0 只在所有 α = 0 時成立就是線性獨立；相依時至少一個向量能用其他向量表示，例如 (3,6) = 3·(1,2)。",
+      "pages": "p.17–19",
+      "practice": "判斷 (1,1,1)、(1,−1,2)、(3,1,4) 是否線性相依。",
+      "status": "⬜",
+      "prereq": [
+        "L05-07"
+      ]
+    },
+    {
+      "id": "L05-09",
+      "lecture": "L05",
+      "level": "V2",
+      "track": "數學",
+      "title": "基底、維度與向量空間",
+      "body": "一組線性獨立向量（基底）經向量加法與純量乘法張成向量空間，任何向量 v = α1v1 + … + αnvn；線性獨立向量的最大數量就是維度，標準基底 e1=(1,0)、e2=(0,1)。",
+      "pages": "p.15–16, p.20–22",
+      "practice": "把 (2,3) 寫成標準基底的線性組合，再試著用基底 (1,1)、(1,−1) 表示。",
+      "status": "⬜",
+      "prereq": [
+        "L05-08"
+      ]
+    },
+    {
+      "id": "L05-10",
+      "lecture": "L05",
+      "level": "V1",
+      "track": "數學",
+      "title": "笛卡兒座標與距離",
+      "body": "直角座標系由原點 O 加正交基底組成；兩點距離 d = √((x2−x1)² + (y2−y1)² + (z2−z1)²)，碰撞偵測、粒子半徑判斷都會用到。",
+      "pages": "p.23–24",
+      "practice": "寫一個 JS 函式 dist(p, q) 計算 3D 距離。",
+      "status": "⬜",
+      "prereq": [
+        "L05-06",
+        "L05-09"
+      ]
+    },
+    {
+      "id": "L05-11",
+      "lecture": "L05",
+      "level": "V3",
+      "track": "數學",
+      "title": "內積：夾角與投影",
+      "body": "a·b = ‖a‖‖b‖cosθ = x1x2 + y1y2 + z1z2，結果是純量；可求夾角、判斷同向（>0）或垂直（=0），也是光照亮度（法向量·光線方向）的基礎。",
+      "pages": "p.25",
+      "practice": "用內積算 (1,0,0) 與 (1,1,0) 的夾角。",
+      "status": "✅",
+      "prereq": [
+        "L05-07",
+        "L05-06"
+      ]
+    },
+    {
+      "id": "L05-12",
+      "lecture": "L05",
+      "level": "V4",
+      "track": "數學",
+      "title": "外積與右手定則",
+      "body": "a×b = (ya·zb − za·yb, za·xb − xa·zb, xa·yb − ya·xb)，結果同時垂直 a 與 b，方向依右手定則，長度 ‖a‖‖b‖sinθ 等於平行四邊形面積；常用來算法向量。",
+      "pages": "p.26–28",
+      "practice": "手算 (3,−3,1)×(4,9,2)，答案應為 (−15,−2,39)，再驗證它與兩向量的內積都為 0。",
+      "status": "✅",
+      "prereq": [
+        "L05-11",
+        "L05-04"
+      ]
+    },
+    {
+      "id": "L06-01",
+      "lecture": "L06",
+      "level": "V0",
+      "track": "three.js / 3D",
+      "title": "three.js 是什麼",
+      "body": "three.js 是開源的 JavaScript 3D 場景圖 API，把原本要寫大量程式的 WebGL 包裝起來，讓瀏覽器能輕鬆顯示動態 3D 圖形。",
+      "pages": "p.1–4",
+      "practice": "",
+      "status": "✅",
+      "prereq": []
+    },
+    {
+      "id": "L06-02",
+      "lecture": "L06",
+      "level": "V0",
+      "track": "three.js / 3D",
+      "title": "渲染器、場景與網格",
+      "body": "renderer.render(scene, camera) 把場景中位於相機視錐內的物件畫成 2D 影像到 canvas；Scene 是場景圖的根，Mesh = Geometry（頂點形狀）+ Material（表面外觀）。",
+      "pages": "p.5–7, p.23–24, p.44",
+      "practice": "不看講義，畫出 Renderer → Scene → Mesh → Geometry/Material 的關係圖。",
+      "status": "✅",
+      "prereq": [
+        "L06-01"
+      ]
+    },
+    {
+      "id": "L06-03",
+      "lecture": "L06",
+      "level": "V1",
+      "track": "three.js / 3D",
+      "title": "HTML 骨架與匯入",
+      "body": "<script type=\"module\"> 才能用 import；import * as THREE 匯入核心，另外從 examples/jsm 匯入 OrbitControls 等外掛。講義的 skypack 網址已失效，需改用 import map 或 npm。",
+      "pages": "p.8–10",
+      "practice": "用 import map 指向 jsdelivr 的 three，讓 console.log(THREE.REVISION) 印出版本。",
+      "status": "✅",
+      "prereq": [
+        "L06-02",
+        "L01-07"
+      ]
+    },
+    {
+      "id": "L06-04",
+      "lecture": "L06",
+      "level": "V2",
+      "track": "three.js / 3D",
+      "title": "透視相機與視錐",
+      "body": "PerspectiveCamera(fov, aspect, near, far) 定義視錐（frustum），只有視錐內的物件會被畫出；相機預設看向 −Z、+Y 朝上，所以要 camera.position.z = 2 往後退才看得到原點的方塊。",
+      "pages": "p.12–14, p.27",
+      "practice": "把 near/far 改成 0.1/1.5，觀察方塊何時被裁掉。",
+      "status": "✅",
+      "prereq": [
+        "L06-02",
+        "L05-10"
+      ]
+    },
+    {
+      "id": "L06-05",
+      "lecture": "L06",
+      "level": "V1",
+      "track": "three.js / 3D",
+      "title": "Hello Cube 方塊",
+      "body": "依序建立 WebGLRenderer({antialias, canvas})、相機、Scene、BoxGeometry + MeshBasicMaterial → Mesh，scene.add(mesh) 後呼叫 renderer.render(scene, camera)。",
+      "pages": "p.11, p.15–18, p.36",
+      "practice": "把方塊顏色改成 0xff8800、尺寸改成 1×2×1。",
+      "status": "✅",
+      "prereq": [
+        "L06-03",
+        "L06-04"
+      ]
+    },
+    {
+      "id": "L06-06",
+      "lecture": "L06",
+      "level": "V1",
+      "track": "three.js / 3D",
+      "title": "rAF 動畫迴圈",
+      "body": "render(time) 裡更新 mesh.rotation 再 render，最後 requestAnimationFrame(render) 排下一幀；time 是毫秒，乘 0.001 換成秒，讓動畫速度不受幀率影響。",
+      "pages": "p.19–20",
+      "practice": "讓方塊只繞 y 軸轉，並用 innerText 即時顯示經過秒數。",
+      "status": "✅",
+      "prereq": [
+        "L06-05"
+      ]
+    },
+    {
+      "id": "L06-07",
+      "lecture": "L06",
+      "level": "V2",
+      "track": "渲染",
+      "title": "光源與受光材質",
+      "body": "MeshBasicMaterial 不受光；改用 MeshPhongMaterial（或 Lambert）並加 DirectionalLight(color, intensity)、設定 position，物體才有明暗。另有 Ambient、Hemisphere、Point、Spot、RectArea 等光源。",
+      "pages": "p.21–22, p.41–42",
+      "practice": "Lab：再加 2 個方塊，使用不同材質、位置與旋轉角度。",
+      "status": "✅",
+      "prereq": [
+        "L06-05"
+      ]
+    },
+    {
+      "id": "L06-08",
+      "lecture": "L06",
+      "level": "V3",
+      "track": "three.js / 3D",
+      "title": "Object3D 場景圖",
+      "body": "Camera、Light、Mesh、Group 都是 Object3D，都有 position/rotation/scale；obj.matrix 是區域變換，matrixWorld 是乘上父節點後的全域變換，group.add(node) 就能讓子物件跟著父物件動。",
+      "pages": "p.23, p.25–26",
+      "practice": "建一個 Group 放兩個方塊，只旋轉 Group，觀察兩個方塊如何一起繞轉。",
+      "status": "✅",
+      "prereq": [
+        "L06-02",
+        "L05-05",
+        "L03-06",
+        "L02-07"
+      ]
+    },
+    {
+      "id": "L06-09",
+      "lecture": "L06",
+      "level": "V2",
+      "track": "three.js / 3D",
+      "title": "OrbitControls",
+      "body": "new OrbitControls(camera, renderer.domElement) 讓使用者用滑鼠拖曳環繞、縮放場景；改相機位置後要呼叫 controls.update()。",
+      "pages": "p.28",
+      "practice": "加入 OrbitControls，並設定 controls.target 到方塊位置。",
+      "status": "✅",
+      "prereq": [
+        "L06-04",
+        "L06-03"
+      ]
+    },
+    {
+      "id": "L06-10",
+      "lecture": "L06",
+      "level": "V3",
+      "track": "渲染",
+      "title": "響應式全螢幕與防變形",
+      "body": "canvas 有 CSS 顯示大小與內部像素兩種尺寸；兩者不同時呼叫 renderer.setSize(clientWidth, clientHeight, false)，並更新 camera.aspect 後 camera.updateProjectionMatrix()，畫面才不會拉伸或模糊。",
+      "pages": "p.29–32",
+      "practice": "寫 resizeRendererToDisplaySize(renderer)，拖拉視窗確認方塊不變形。",
+      "status": "✅",
+      "prereq": [
+        "L06-04",
+        "L06-06"
+      ]
+    },
+    {
+      "id": "L06-11",
+      "lecture": "L06",
+      "level": "V2",
+      "track": "three.js / 3D",
+      "title": "各種幾何與線框",
+      "body": "BoxGeometry、SphereGeometry、ConeGeometry、CylinderGeometry、TorusGeometry、TorusKnotGeometry、IcosahedronGeometry 等參數決定形狀與細分段數；material 加 wireframe: true 可看到網格。",
+      "pages": "p.33–40",
+      "practice": "Lab：畫出講義 p.39 的五個幾何體，並各自自轉。",
+      "status": "✅",
+      "prereq": [
+        "L06-05"
+      ]
+    },
+    {
+      "id": "L06-12",
+      "lecture": "L06",
+      "level": "V5",
+      "track": "three.js / 3D",
+      "title": "HW2 三維機器人",
+      "body": "只用 geometry 指令組合機器人，用 Group 做肩、肘、膝等關節節點，讓 PointLight 繞機器人旋轉；可加移動、旋轉、縮放做動畫。",
+      "pages": "p.43–45",
+      "practice": "",
+      "status": "✅",
+      "prereq": [
+        "L06-08",
+        "L06-07",
+        "L06-11",
+        "L06-06"
+      ]
+    },
+    {
+      "id": "L06F-01",
+      "lecture": "L06F",
+      "level": "V0",
+      "track": "three.js / 3D",
+      "title": "2D 煙火搬到 3D",
+      "body": "3D 煙火沿用 2D 版的 Firework／Particle 架構，只是把平面圓形換成 3D 球體 Mesh，座標與速度從 (x, y) 擴充成 (x, y, z)。",
+      "pages": "p.2",
+      "practice": "",
+      "status": "⬜",
+      "prereq": [
+        "L06-05",
+        "L02-10"
+      ]
+    },
+    {
+      "id": "L06F-02",
+      "lecture": "L06F",
+      "level": "V1",
+      "track": "three.js / 3D",
+      "title": "煙火場景與相機設定",
+      "body": "800×450 canvas 搭配 PerspectiveCamera(80, 16/9, 0.1, 100)，相機放在 z = 5；aspect 必須和 canvas 寬高比一致，畫面才不變形。",
+      "pages": "p.3–4",
+      "practice": "把 fov 改成 50、相機 z 改成 8，比較煙火看起來的大小。",
+      "status": "⬜",
+      "prereq": [
+        "L06-03",
+        "L06-04"
+      ]
+    },
+    {
+      "id": "L06F-03",
+      "lecture": "L06F",
+      "level": "V4",
+      "track": "渲染",
+      "title": "殘影：半透明遮罩平面",
+      "body": "renderer 設 preserveDrawingBuffer: true、autoClearColor = false 保留前一幀；在相機前 0.2 處放 opacity 0.1 的黑色平面並設 renderOrder = 100 最後畫，每幀把舊畫面淡化一點，形成拖尾。",
+      "pages": "p.5",
+      "practice": "把遮罩 opacity 改成 0.03 與 0.3，比較拖尾長短。",
+      "status": "⬜",
+      "prereq": [
+        "L06F-02",
+        "L06-08",
+        "L02-10"
+      ]
+    },
+    {
+      "id": "L06F-04",
+      "lecture": "L06F",
+      "level": "V3",
+      "track": "three.js / 3D",
+      "title": "粒子的摩擦與重力",
+      "body": "每個粒子是半徑 0.05 的 SphereGeometry，速度在三軸隨機；update() 每幀 v *= friction(0.98)、vy 再減 0.0005 模擬重力，並讓 material.opacity 每幀減 0.01 慢慢消失。",
+      "pages": "p.6–7",
+      "practice": "把重力改成 0.002、摩擦改成 0.95，觀察爆開形狀的變化。",
+      "status": "⬜",
+      "prereq": [
+        "L06F-01",
+        "L05-07",
+        "L02-11"
+      ]
+    },
+    {
+      "id": "L06F-05",
+      "lecture": "L06F",
+      "level": "V3",
+      "track": "three.js / 3D",
+      "title": "Firework：上升與爆炸",
+      "body": "Firework 先以隨機 vy 上升，lifespan 每幀減 1，歸零時 explode() 在當下位置產生 50 個 Particle、把自己設為透明，之後每幀更新所有粒子。",
+      "pages": "p.8–10",
+      "practice": "讓爆炸粒子數改成 100，並讓粒子顏色有些微隨機偏移。",
+      "status": "⬜",
+      "prereq": [
+        "L06F-04"
+      ]
+    },
+    {
+      "id": "L06F-06",
+      "lecture": "L06F",
+      "level": "V4",
+      "track": "three.js / 3D",
+      "title": "動畫迴圈與記憶體清除",
+      "body": "animate() 每幀以 6% 機率在隨機 x 發射隨機 rgb 顏色的煙火，更新後 render；粒子透明度 ≤ 0.001 時從陣列移除。但要真正釋放還需要 scene.remove 與 dispose。",
+      "pages": "p.11–12",
+      "practice": "補上 scene.remove(mesh) 與 geometry/material.dispose()，用 renderer.info.memory 確認數量不再增加。",
+      "status": "⬜",
+      "prereq": [
+        "L06F-05",
+        "L06-06"
+      ]
+    },
+    {
+      "id": "L07-01",
+      "lecture": "L07",
+      "level": "V0",
+      "track": "數學",
+      "title": "左手與右手座標系",
+      "body": "3D 座標系分左手與右手：CSS、Canvas、Unity 屬左手系；three.js 是右手系、Y 朝上、1 單位約 1 公尺。先搞清楚軸向，旋轉方向與 z 軸前後才不會弄反。",
+      "pages": "p.4–6",
+      "practice": "在 three.js 場景加 AxesHelper(5)，確認紅 x、綠 y、藍 z 各朝哪個方向，z 軸是否指向螢幕外。",
+      "status": "⬜",
+      "prereq": [
+        "L06-02"
+      ]
+    },
+    {
+      "id": "L07-02",
+      "lecture": "L07",
+      "level": "V0",
+      "track": "three.js / 3D",
+      "title": "物件、世界、相機空間",
+      "body": "3D 圖學靠幾何變換（旋轉、縮放、平移、錯切）把模型從物件空間（Object Space）搬到世界空間（World Space），再轉到相機空間（Camera Space）。這條座標轉換鏈貫穿整個渲染管線。",
+      "pages": "p.3, p.7, p.26",
+      "practice": "把同一個 Mesh 放進 Group，移動 Group 後比較 mesh.position（區域座標）與 mesh.getWorldPosition()（世界座標）。",
+      "status": "⬜",
+      "prereq": [
+        "L07-01"
+      ]
+    },
+    {
+      "id": "L07-03",
+      "lecture": "L07",
+      "level": "V0",
+      "track": "渲染",
+      "title": "仿射變換只變換頂點",
+      "body": "變換 T 把點映射成點、向量映射成向量；仿射變換保持直線，所以只要變換三角形的頂點，內部交給 rasterizer 填滿即可，這也是管線「頂點→變換→光柵化→frame buffer」的基礎。",
+      "pages": "p.8–10",
+      "practice": "在 canvas 上用 setTransform 變換三角形三個頂點後再 fill，驗證只動頂點就能畫出整個變換後的三角形。",
+      "status": "⬜",
+      "prereq": [
+        "L02-06"
+      ]
+    },
+    {
+      "id": "L07-04",
+      "lecture": "L07",
+      "level": "V1",
+      "track": "數學",
+      "title": "齊次座標區分點與向量",
+      "body": "在 3D 座標後面加第 4 個分量 w：點 p=(x,y,z,1)、向量 v=(x,y,z,0)，向量沒有位置，所以平移對它無效。要轉回 3D 時用 (x/w, y/w, z/w)（w≠0）。有了齊次座標，所有標準變換都能寫成 4×4 矩陣，硬體管線就是用 4 維表示運作。",
+      "pages": "p.12–16",
+      "practice": "用 THREE.Vector4 建一個 w=1 的點和 w=0 的向量，乘上同一個平移 Matrix4，觀察只有點會被移動。",
+      "status": "⬜",
+      "prereq": [
+        "L02-05",
+        "L05-09"
+      ]
+    },
+    {
+      "id": "L07-05",
+      "lecture": "L07",
+      "level": "V1",
+      "track": "數學",
+      "title": "4×4 平移矩陣",
+      "body": "平移在 3×3 線性矩陣做不到，在齊次座標下可寫成 T(dx,dy,dz)=[[1,0,0,dx],[0,1,0,dy],[0,0,1,dz],[0,0,0,1]]，乘上 (x,y,z,1) 得到 (x+dx, y+dy, z+dz, 1)。",
+      "pages": "p.18–19",
+      "practice": "用 new THREE.Matrix4().makeTranslation(2,1,0) 搭配 mesh.applyMatrix4() 移動方塊，並印出 matrix.elements 找到 dx、dy、dz 的位置。",
+      "status": "⬜",
+      "prereq": [
+        "L07-04"
+      ]
+    },
+    {
+      "id": "L07-06",
+      "lecture": "L07",
+      "level": "V2",
+      "track": "數學",
+      "title": "繞 x/y/z 軸旋轉",
+      "body": "繞 z 軸旋轉：x'=x cosθ − y sinθ、y'=x sinθ + y cosθ、z'=z；繞 x 軸時 x 不變，繞 y 軸時 y 不變。三個 4×4 旋轉矩陣是 3D 姿態與動畫的基本積木。",
+      "pages": "p.20–21",
+      "practice": "分別用 makeRotationX/Y/Z(θ) 旋轉同一個方塊，拉滑桿改 θ，觀察哪一個座標分量保持不變。",
+      "status": "⬜",
+      "prereq": [
+        "L07-04",
+        "L05-05"
+      ]
+    },
+    {
+      "id": "L07-07",
+      "lecture": "L07",
+      "level": "V2",
+      "track": "數學",
+      "title": "縮放與錯切",
+      "body": "縮放 S(sx,sy,sz) 是對角矩陣 diag(sx,sy,sz,1)；錯切（Shear）好比把兩個對面往相反方向拉，沿 x 軸的簡單錯切為 x'=x+y·cotθ、y'=y、z'=z。",
+      "pages": "p.22–23",
+      "practice": "用 mesh.scale.set(2,1,1) 做縮放，再用 Matrix4.makeShear() 讓方塊變成平行六面體。",
+      "status": "⬜",
+      "prereq": [
+        "L07-04"
+      ]
+    },
+    {
+      "id": "L07-08",
+      "lecture": "L07",
+      "level": "V3",
+      "track": "數學",
+      "title": "逆變換",
+      "body": "每個基本變換都有好算的反矩陣：T⁻¹(d)=T(−d)；R⁻¹(θ)=R(−θ)=Rᵀ(θ)（旋轉矩陣正交）；S⁻¹(sx,sy,sz)=S(1/sx,1/sy,1/sz)。之後推導 View 矩陣（相機變換的反矩陣）時會直接用到。",
+      "pages": "p.24",
+      "practice": "對一個旋轉矩陣分別呼叫 .clone().invert() 與 .clone().transpose()，比較兩者的 elements 是否相同。",
+      "status": "⬜",
+      "prereq": [
+        "L07-05",
+        "L07-06",
+        "L07-07"
+      ]
+    },
+    {
+      "id": "L07-09",
+      "lecture": "L07",
+      "level": "V3",
+      "track": "數學",
+      "title": "變換順序很重要",
+      "body": "矩陣乘法不可交換，最右邊的矩陣最先作用：p' = ABCp = A(B(Cp))。先旋轉再平移，與先平移再旋轉，結果完全不同。",
+      "pages": "p.25",
+      "practice": "做兩個方塊：一個套 T·R、一個套 R·T（用 Matrix4.multiply），並排比較它們最後的位置。",
+      "status": "⬜",
+      "prereq": [
+        "L07-05",
+        "L07-06",
+        "L07-07"
+      ]
+    },
+    {
+      "id": "L07-10",
+      "lecture": "L07",
+      "level": "V2",
+      "track": "three.js / 3D",
+      "title": "three.js 的區域矩陣",
+      "body": "每個 Mesh 內部都有 position(Vector3)、rotation(Euler)、quaternion、scale，呼叫 updateMatrix() 時會組成區域矩陣 mesh.matrix，再與父節點的矩陣相乘得到 matrixWorld。例如 position=(2,4,6)、scale=(5,7,9) 時，矩陣的對角線是 5,7,9，最後一欄是 2,4,6。",
+      "pages": "p.27–29",
+      "practice": "照 p.29 的步驟設定 position 與 scale，每次呼叫 updateMatrix() 後印出 mesh.matrix.elements（注意它是 column-major），對照投影片上的矩陣。",
+      "status": "⬜",
+      "prereq": [
+        "L07-05",
+        "L07-07",
+        "L06-08"
+      ]
+    },
+    {
+      "id": "L07-11",
+      "lecture": "L07",
+      "level": "V3",
+      "track": "three.js / 3D",
+      "title": "場景圖與世界座標",
+      "body": "用 parent.add(child) 建立階層：sun.add(earth)、earth.add(moon)，子物件的世界矩陣 = 父物件 matrixWorld × 自己的 matrix。範例中 sun 在 (0,1,0)、earth 在 (7,0,0)，地球的世界座標是 (7,1,0)，月球是 (9,1,0)。",
+      "pages": "p.27, p.30",
+      "practice": "重做 p.30 的太陽、地球、月亮，用 getWorldPosition(new THREE.Vector3()) 印出世界座標，驗證 (7,1,0) 與 (9,1,0)。",
+      "status": "⬜",
+      "prereq": [
+        "L07-10",
+        "L07-09"
+      ]
+    },
+    {
+      "id": "L07-12",
+      "lecture": "L07",
+      "level": "V5",
+      "track": "three.js / 3D",
+      "title": "LAB：日地月公轉動畫",
+      "body": "把點光源放在太陽中心，靠場景圖階層讓地球繞太陽轉、月球繞地球轉，整合座標階層、旋轉動畫與光源，是本講的實作總結。",
+      "pages": "p.30–31",
+      "practice": "在 requestAnimationFrame 中每幀遞增 sunPivot.rotation.y 與 earthPivot.rotation.y，並在太陽位置放一個 PointLight。",
+      "status": "⬜",
+      "prereq": [
+        "L07-11",
+        "L06-07"
+      ]
+    },
+    {
+      "id": "L08P-01",
+      "lecture": "L08P",
+      "level": "V0",
+      "track": "渲染",
+      "title": "為何用 3D 與製作流程",
+      "body": "傳統動畫一格一格畫（每秒 24 格，一部長片約 15 萬格）；3D 只要建模、上色一次就能重複使用，用電腦時間取代美術人力，而且能做成互動內容。美術流程大致是：建模 → 材質貼圖／骨架 → 燈光／動畫 → 算繪 → 後製。",
+      "pages": "p.2–4",
+      "practice": "列出你 HW2 機器人分別對應到流程中的哪幾步（模型、材質、燈光、動畫、算繪）。",
+      "status": "⬜",
+      "prereq": []
+    },
+    {
+      "id": "L08P-02",
+      "lecture": "L08P",
+      "level": "V0",
+      "track": "渲染",
+      "title": "什麼是算繪",
+      "body": "算繪（Rendering）就是把 Lights、Texture、Geometry、Camera 這些輸入轉成一張 Image，過程中要處理透視、遮擋、顏色／材質、光照、陰影、反射／折射、間接光照與取樣／反鋸齒。",
+      "pages": "p.5",
+      "practice": "在自己的 three.js 場景中，逐一指出哪些程式碼負責 Lights、Geometry、Texture、Camera 這四種輸入。",
+      "status": "⬜",
+      "prereq": [
+        "L06-02"
+      ]
+    },
+    {
+      "id": "L08P-03",
+      "lecture": "L08P",
+      "level": "V0",
+      "track": "渲染",
+      "title": "即時算繪與 GPU",
+      "body": "即時算繪的基本做法是把每個三角形投影到 2D 影像平面，透過 OpenGL 或 DirectX 交給 GPU 大量平行處理。GPU 的重大進展是可程式化的 vertex 與 pixel engine（例如 GF4 對比 SGI IR）。",
+      "pages": "p.6, p.20–22",
+      "practice": "打開瀏覽器的 chrome://gpu 或 WebGL Report，查看你的 GPU 與 WebGL 版本。",
+      "status": "⬜",
+      "prereq": [
+        "L08P-02"
+      ]
+    },
+    {
+      "id": "L08P-04",
+      "lecture": "L08P",
+      "level": "V1",
+      "track": "渲染",
+      "title": "反鋸齒",
+      "body": "光柵化會讓斜邊出現鋸齒（aliasing）；反鋸齒（anti-aliasing）透過多重取樣讓邊緣變平滑，是算繪品質的基本項目。",
+      "pages": "p.7",
+      "practice": "分別用 new THREE.WebGLRenderer({antialias:true}) 和 {antialias:false} 渲染棋盤地板加球體，放大比較邊緣。",
+      "status": "⬜",
+      "prereq": [
+        "L08P-03"
+      ]
+    },
+    {
+      "id": "L08P-05",
+      "lecture": "L08P",
+      "level": "V2",
+      "track": "渲染",
+      "title": "陰影貼圖",
+      "body": "陰影貼圖（Shadow Map）的做法是先從光源視角渲染一張深度圖，再判斷每個像素是否被遮住。速度快，但陰影偏硬或模糊，ray tracing 才能做出真正的軟陰影。",
+      "pages": "p.8",
+      "practice": "開啟 renderer.shadowMap.enabled、light.castShadow、mesh.receiveShadow，再調整 light.shadow.mapSize 觀察陰影的鋸齒變化。",
+      "status": "⬜",
+      "prereq": [
+        "L08P-03",
+        "L06-07"
+      ]
+    },
+    {
+      "id": "L08P-06",
+      "lecture": "L08P",
+      "level": "V2",
+      "track": "渲染",
+      "title": "反射與折射貼圖",
+      "body": "反射貼圖不是真的反射，而是「作弊」：預先拍好環境貼圖（例如鏡面球或 skybox），再依反射方向去查表；折射貼圖也是同樣的假方法，因為折射很複雜，假折射反而不容易被看穿。效果比 ray tracing 差，但速度快很多。",
+      "pages": "p.9–13",
+      "practice": "用 CubeTextureLoader 載入 skybox 設為 scene.environment，套在 metalness=1、roughness=0 的球上；再改用 CubeRefractionMapping 做假折射。",
+      "status": "⬜",
+      "prereq": [
+        "L08P-03"
+      ]
+    },
+    {
+      "id": "L08P-07",
+      "lecture": "L08P",
+      "level": "V1",
+      "track": "渲染",
+      "title": "間接光照",
+      "body": "直接光照只算光源打到物體那一次；間接光照還要算光在物體之間的多次彈射（例如紅牆把紅光反射到地上）。即時算繪會用大量快速的光柵化 render 來近似。p.15 以 Cornell Box 比較：同樣算繪時間下，photon mapping（ray tracing）與 GPU rasterizer 的結果差異。",
+      "pages": "p.14–15",
+      "practice": "在 three.js 中做一個紅綠牆的 Cornell Box，只用 PointLight 時觀察地板「沒有」紅綠溢色，以此理解局部光照缺少了什麼。",
+      "status": "⬜",
+      "prereq": [
+        "L08P-02"
+      ]
+    },
+    {
+      "id": "L08P-08",
+      "lecture": "L08P",
+      "level": "V1",
+      "track": "渲染",
+      "title": "光線追蹤",
+      "body": "光線追蹤從視點對每個像素發射光線，遞迴追蹤反射、折射與陰影光線，能產生寫實的光影，但光線數會指數成長。著色公式為 I = I_E + K_A·I_A + Σ_L (K_D(N·L) + K_S(V·R)^n)·S_L·I_L + K_S·I_R + K_T·I_T。",
+      "pages": "p.16–19",
+      "practice": "用 Canvas 2D 寫一個最簡單的 ray caster：每個像素發一條光線檢查是否打到一顆球，打到就依 N·L 上色。",
+      "status": "⬜",
+      "prereq": [
+        "L08P-07"
+      ]
+    },
+    {
+      "id": "L08P-09",
+      "lecture": "L08P",
+      "level": "V1",
+      "track": "渲染",
+      "title": "圖形管線五階段",
+      "body": "即時算繪管線依序為：Model Transformation（物件空間→世界空間）→ Lighting → Projection（世界空間→相機空間→投影）→ Clipping → Scan Conversion → Image。之後 lec08 光照與 lec09 投影都會掛在這條管線上。",
+      "pages": "p.23, p.25–26",
+      "practice": "畫一張自己的管線圖，把 three.js 的 mesh.matrixWorld、光源、camera.projectionMatrix、renderer 分別標到對應的階段。",
+      "status": "⬜",
+      "prereq": [
+        "L07-02",
+        "L08P-03"
+      ]
+    },
+    {
+      "id": "L08P-10",
+      "lecture": "L08P",
+      "level": "V2",
+      "track": "數學",
+      "title": "管線中的 4×4 變換",
+      "body": "Model Transformation 階段用的 Scale、Translate 與繞 z/y/x 軸旋轉，全是作用在 (x,y,z,1) 上的 4×4 齊次矩陣，例如 Scale = diag(a,b,c,1)。這頁的矩陣也比 lec07 PDF 轉出來的清楚，可以拿來對照。",
+      "pages": "p.24",
+      "practice": "拿 p.24 的三個旋轉矩陣和 THREE.Matrix4().makeRotationX/Y/Z 的 elements 比對，確認兩者一致（注意 column-major）。",
+      "status": "⬜",
+      "prereq": [
+        "L07-05",
+        "L07-06",
+        "L07-07"
+      ]
+    },
+    {
+      "id": "L08P-11",
+      "lecture": "L08P",
+      "level": "V3",
+      "track": "渲染",
+      "title": "掃描轉換（光柵化）",
+      "body": "Scan Conversion 負責把投影後的 2D 三角形轉成像素：沿水平掃描線，判斷哪些像素格位於三角形內再上色。這就是 GPU rasterizer 做的事，鋸齒問題也是從這裡產生。",
+      "pages": "p.27",
+      "practice": "在 Canvas 用 getImageData／putImageData，自己寫掃描線演算法填滿一個三角形（不用 ctx.fill）。",
+      "status": "⬜",
+      "prereq": [
+        "L08P-09"
+      ]
+    },
+    {
+      "id": "L08L-01",
+      "lecture": "L08L",
+      "level": "V1",
+      "track": "three.js / 3D",
+      "title": "環境光、半球光、點光源",
+      "body": "AmbientLight 均勻照亮所有物體（例如 0x404040）；HemisphereLight(skyColor, groundColor, intensity) 從頭頂往下，由天空色漸層到地面色；PointLight(color, intensity, distance, decay) 從一點向四面八方發光。",
+      "pages": "p.4–7",
+      "practice": "同一個場景依序只開 AmbientLight、HemisphereLight、PointLight，並加上 PointLightHelper，比較三者的明暗分布。",
+      "status": "⬜",
+      "prereq": [
+        "L06-07"
+      ]
+    },
+    {
+      "id": "L08L-02",
+      "lecture": "L08L",
+      "level": "V2",
+      "track": "three.js / 3D",
+      "title": "平行光與 target",
+      "body": "DirectionalLight(color, intensity) 模擬太陽光，光線方向由 position 指向 target 決定（target 預設在原點），可以用 .castShadow 投射陰影。如果要改 target，必須先把 target 物件加進 scene。",
+      "pages": "p.8–9",
+      "practice": "新建一個 Object3D 當 target 並加入 scene，在動畫中移動它，觀察平行光照射方向跟著改變。",
+      "status": "⬜",
+      "prereq": [
+        "L08L-01"
+      ]
+    },
+    {
+      "id": "L08L-03",
+      "lecture": "L08L",
+      "level": "V2",
+      "track": "three.js / 3D",
+      "title": "聚光燈 SpotLight",
+      "body": "SpotLight(color, intensity, distance, angle, penumbra, decay) 從一點沿圓錐方向發光，離光源越遠，光圈越大；搭配 SpotLightHelper 可以看到圓錐的範圍。",
+      "pages": "p.10–11",
+      "practice": "加入 SpotLight 與 SpotLightHelper，用 lil-gui 即時調整 angle 和 penumbra，觀察光圈大小與邊緣的柔和程度。",
+      "status": "⬜",
+      "prereq": [
+        "L08L-02"
+      ]
+    },
+    {
+      "id": "L08L-04",
+      "lecture": "L08L",
+      "level": "V0",
+      "track": "渲染",
+      "title": "光與材質的交互作用",
+      "body": "光打到物體時，一部分被吸收、一部分被散射；反射的量決定顏色和亮度（白光下呈紅色，是因為只反射紅光）。表面越光滑，反射越集中在鏡面方向；越粗糙，則往四面八方散射。",
+      "pages": "p.12–16",
+      "practice": "用 MeshStandardMaterial 做幾顆 roughness 0、0.5、1 的球並排，觀察高光從集中慢慢變成散開。",
+      "status": "⬜",
+      "prereq": [
+        "L08P-02"
+      ]
+    },
+    {
+      "id": "L08L-05",
+      "lecture": "L08L",
+      "level": "V1",
+      "track": "渲染",
+      "title": "局部 vs 全域光照",
+      "body": "全域光照（Global Illumination）要計算所有物體與光源之間的多次反射，接近正確但很慢；局部光照（例如 Phong）快而且「看起來對」。GI 的做法有烘焙光照貼圖（Baked Lightmap）、預計算即時 GI，以及 ray tracing（反射、陰影、半透明）。",
+      "pages": "p.17–24",
+      "practice": "在 MeshLambertMaterial 設定 lightMap（需要第二組 uv）後把燈關掉，體會「烘焙光照」是事先算好再貼上去的。",
+      "status": "⬜",
+      "prereq": [
+        "L08L-04",
+        "L08P-08"
+      ]
+    },
+    {
+      "id": "L08L-06",
+      "lecture": "L08L",
+      "level": "V1",
+      "track": "數學",
+      "title": "Phong 模型的四個向量",
+      "body": "Phong 模型由環境光、漫反射、鏡面反射三項組成，計算時要用到四個向量：指向光源 l、指向觀察者 v、法向量 n、完美反射方向 r。r = 2(l·n)n − l，入射角等於反射角，三個向量共平面。",
+      "pages": "p.26–28",
+      "practice": "用 THREE.Vector3 寫函式 reflect(l, n) = 2(l·n)n − l，再用 ArrowHelper 把 l、n、r 畫出來。",
+      "status": "⬜",
+      "prereq": [
+        "L05-11",
+        "L08L-04"
+      ]
+    },
+    {
+      "id": "L08L-07",
+      "lecture": "L08L",
+      "level": "V2",
+      "track": "數學",
+      "title": "環境光與漫反射",
+      "body": "環境光項是 Ia·ka；漫反射（Lambertian）表面往各方向均勻散射，亮度與入射光的垂直分量成正比：Id = kd·Id·(l·n) = kd·Id·cosθ（向量必須先正規化）。",
+      "pages": "p.29–30",
+      "practice": "用 MeshLambertMaterial 球體搭配可旋轉的 DirectionalLight，驗證光線與法線夾角 90° 時亮度降到只剩環境光。",
+      "status": "⬜",
+      "prereq": [
+        "L08L-06"
+      ]
+    },
+    {
+      "id": "L08L-08",
+      "lecture": "L08L",
+      "level": "V2",
+      "track": "數學",
+      "title": "鏡面反射與光澤係數",
+      "body": "鏡面反射項是 Is = ks·Is·(v·r)^α = ks·Is·cos^α φ，視線越偏離完美反射方向，亮度掉得越快。α 越大，高光越小越銳利：100～200 像金屬，5～10 像塑膠。",
+      "pages": "p.31–33",
+      "practice": "做三顆 MeshPhongMaterial 球，shininess 分別設 0、30、150（同 p.32 的圖），比較高光的大小。",
+      "status": "⬜",
+      "prereq": [
+        "L08L-06"
+      ]
+    },
+    {
+      "id": "L08L-09",
+      "lecture": "L08L",
+      "level": "V3",
+      "track": "渲染",
+      "title": "完整 Phong 公式",
+      "body": "I = Ambient + Diffuse + Specular = ka·Ia + kd·Id·(l·n) + ks·Is·(v·r)^α。只要改 ka、kd、ks、α 等參數，就能做出各種材質的茶壺；three.js 的 Basic、Lambert、Phong 材質就對應「無光照」、「只有漫反射」、「加上鏡面反射」。",
+      "pages": "p.26, p.34, p.39, p.42",
+      "practice": "並排三顆球，分別用 MeshBasicMaterial、MeshLambertMaterial、MeshPhongMaterial，再用 GUI 調 color、specular、shininess，重現 p.42 的多種茶壺。",
+      "status": "⬜",
+      "prereq": [
+        "L08L-07",
+        "L08L-08"
+      ]
+    },
+    {
+      "id": "L08L-10",
+      "lecture": "L08L",
+      "level": "V2",
+      "track": "數學",
+      "title": "光源距離衰減",
+      "body": "點光源到達表面的光量與距離平方成反比；Phong 模型通常在漫反射與鏡面反射項乘上 1/(a + b·d + c·d²)，其中常數項與線性項可以讓點光源的效果柔和一些。",
+      "pages": "p.36",
+      "practice": "調整 PointLight 的 decay（0、1、2）與 distance，移動光源遠近，觀察地板亮度的衰減曲線。",
+      "status": "⬜",
+      "prereq": [
+        "L08L-01"
+      ]
+    },
+    {
+      "id": "L08L-11",
+      "lecture": "L08L",
+      "level": "V4",
+      "track": "數學",
+      "title": "Blinn 半程向量",
+      "body": "Phong 的鏡面項每次都要算反射向量 r。Blinn 改用半程向量 h = (l+v)/|l+v|，把 (v·r)^α 換成 (n·h)^β，計算更省，β 則另外調整到與原本的光澤度相符。",
+      "pages": "p.37–38",
+      "practice": "用 ShaderMaterial 寫 fragment shader，同時實作 (v·r)^α 與 (n·h)^β，切換比較高光的形狀，並找出讓兩者看起來接近的 β。",
+      "status": "⬜",
+      "prereq": [
+        "L08L-08",
+        "L05-11"
+      ]
+    },
+    {
+      "id": "L08L-12",
+      "lecture": "L08L",
+      "level": "V4",
+      "track": "渲染",
+      "title": "逐頂點 vs 逐像素著色",
+      "body": "逐頂點光照（vertex shading，Gouraud）只在頂點算顏色再內插，高光容易糊掉或消失；逐像素光照（pixel shading）在每個 fragment 計算，高光比較準確，代價是運算量較高。",
+      "pages": "p.35, p.40–41",
+      "practice": "用 ShaderMaterial 寫兩個版本：一個在 vertex shader 算 Phong、一個在 fragment shader 算，套在低面數球體上比較高光。",
+      "status": "⬜",
+      "prereq": [
+        "L08L-09",
+        "L08P-09"
+      ]
+    },
+    {
+      "id": "L09-01",
+      "lecture": "L09",
+      "level": "V0",
+      "track": "渲染",
+      "title": "投影與深度錯覺",
+      "body": "投影是把 3D 形狀的座標轉成 2D 影像平面上的點。畫家和圖學都靠錯覺系統在平面上營造空間、深度與運動感（例如 Hogarth 的〈虛假透視的諷刺〉、自動動畫錯覺圖）。",
+      "pages": "p.3–8",
+      "practice": "在 Canvas 2D 畫一排大小依距離縮小的柱子，只靠 2D 技巧做出深度感。",
+      "status": "⬜",
+      "prereq": []
+    },
+    {
+      "id": "L09-02",
+      "lecture": "L09",
+      "level": "V0",
+      "track": "渲染",
+      "title": "透視與消失點",
+      "body": "透視投影中，不平行於投影面的平行線會匯聚到同一點，也就是消失點；手繪一點透視就是靠消失點。光線從物體出發，穿過畫面（picture plane）抵達眼睛。",
+      "pages": "p.9–14",
+      "practice": "在 three.js 用 PerspectiveCamera 看一條很長的鐵軌（兩條平行 Line），把相機放低，觀察兩條線匯聚到消失點。",
+      "status": "⬜",
+      "prereq": [
+        "L09-01"
+      ]
+    },
+    {
+      "id": "L09-03",
+      "lecture": "L09",
+      "level": "V1",
+      "track": "渲染",
+      "title": "正交投影與多視圖",
+      "body": "正交投影的投影線垂直於投影面，物體不會近大遠小，可以保留真實尺寸，常用於工程圖與編輯器的上、前、右多視圖。",
+      "pages": "p.15, p.26",
+      "practice": "用 renderer.setViewport 與 setScissor 把畫面切成四格：三個 OrthographicCamera（上、前、右）加一個 PerspectiveCamera。",
+      "status": "⬜",
+      "prereq": [
+        "L09-02"
+      ]
+    },
+    {
+      "id": "L09-04",
+      "lecture": "L09",
+      "level": "V0",
+      "track": "three.js / 3D",
+      "title": "電腦觀看三要素",
+      "body": "觀看流程分三步：放置相機（設定 viewing matrix）、選鏡頭（設定 projection matrix，即視角、長寬比、遠近範圍）、裁切（設定 view volume）。在 three.js 裡分別對應 camera.position／lookAt 與 PerspectiveCamera(fov, aspect, near, far)。",
+      "pages": "p.16–17",
+      "practice": "在程式碼中把 camera.position、camera.lookAt、PerspectiveCamera 的參數分別標註成這三個步驟。",
+      "status": "⬜",
+      "prereq": [
+        "L06-04",
+        "L08P-09"
+      ]
+    },
+    {
+      "id": "L09-05",
+      "lecture": "L09",
+      "level": "V1",
+      "track": "渲染",
+      "title": "著色器管線與 MV/P",
+      "body": "可程式化管線依序為：Vertex array → Vertex Shader（套用 ModelView 再 Projection）→ Triangle Assembly → Rasterization → Fragment Shader（深度測試、混色、光照計算）→ Framebuffer。",
+      "pages": "p.18",
+      "practice": "打開任一個 three.js ShaderMaterial 範例，在 vertex shader 找到 projectionMatrix * modelViewMatrix * vec4(position,1.0) 這一行。",
+      "status": "⬜",
+      "prereq": [
+        "L08P-09",
+        "L09-04"
+      ]
+    },
+    {
+      "id": "L09-06",
+      "lecture": "L09",
+      "level": "V2",
+      "track": "數學",
+      "title": "WebGL 預設相機",
+      "body": "WebGL 一開始物件座標與相機座標重合，model-view 是單位矩陣；相機在原點、朝 −z 方向看，預設 view volume 是以原點為中心、邊長 2 的立方體。要看到 z 值有正有負的物體，可以把相機往 +z 移，或把物體往 −z 平移，例如 translate(0,0,−d)。",
+      "pages": "p.19–21",
+      "practice": "把 camera.position 設回 (0,0,0)，再分別改成「移動相機到 z=5」與「把物體 group 移到 z=−5」，確認兩者畫面相同。",
+      "status": "⬜",
+      "prereq": [
+        "L07-05",
+        "L09-04"
+      ]
+    },
+    {
+      "id": "L09-07",
+      "lecture": "L09",
+      "level": "V3",
+      "track": "數學",
+      "title": "lookAt 建立相機座標",
+      "body": "lookAt(eye, at, up) 先算視線法向量 n = (eye − at)/‖eye − at‖，再用外積求出相機的右方向 u 與上方向 v（投影片寫成 u = v_n × up、v = u × v_n），得到相機的 (u, v, n) 座標系。",
+      "pages": "p.22–23",
+      "practice": "用 Vector3 手算 eye=(3,2,5)、at=(0,0,0)、up=(0,1,0) 的 u、v、n，再和 camera.lookAt() 後的 camera.matrixWorld 前三欄比對。",
+      "status": "⬜",
+      "prereq": [
+        "L05-12",
+        "L09-06"
+      ]
+    },
+    {
+      "id": "L09-08",
+      "lecture": "L09",
+      "level": "V4",
+      "track": "數學",
+      "title": "View 矩陣推導",
+      "body": "View 矩陣 = [u; v; n 旋轉] × T(−eye)，結果最後一欄是 (−u·eye, −v·eye, −n·eye)，也就是相機變換的反矩陣。ModelView = View 矩陣 × Model 矩陣：先對物件做旋轉、移動、縮放，再轉到相機座標。",
+      "pages": "p.24",
+      "practice": "手算上一張卡的 View 矩陣，和 camera.matrixWorldInverse.elements 比對；再驗證 modelViewMatrix = camera.matrixWorldInverse × mesh.matrixWorld。",
+      "status": "⬜",
+      "prereq": [
+        "L09-07",
+        "L07-08",
+        "L07-09"
+      ]
+    },
+    {
+      "id": "L09-09",
+      "lecture": "L09",
+      "level": "V2",
+      "track": "數學",
+      "title": "正交投影矩陣",
+      "body": "相機座標下預設的正交投影是 xp=x、yp=y、zp=0，矩陣 M = diag(1,1,0,1)。圖學系統會做 view normalization：把各種視體都先轉成預設的 view volume，這樣所有視圖都能共用同一條管線。",
+      "pages": "p.25, p.27",
+      "practice": "用 Matrix4.set 建 diag(1,1,0,1)，乘上幾個 Vector4 點，確認 z 都被壓成 0。",
+      "status": "⬜",
+      "prereq": [
+        "L07-04",
+        "L09-06"
+      ]
+    },
+    {
+      "id": "L09-10",
+      "lecture": "L09",
+      "level": "V4",
+      "track": "數學",
+      "title": "透視投影矩陣與除以 w",
+      "body": "透視矩陣第一、二列是 cot(fov/2)（x、y 方向的 fov 可以不同），第三列是 −(f+n)/(f−n)、−2fn/(f−n)，第四列是 (0,0,−1,0)，因此 w_c = −z_e ≠ 1。再做透視除法 x_s = x_c/w_c，就產生近大遠小的效果。",
+      "pages": "p.28–29",
+      "practice": "印出 PerspectiveCamera(45, 1, 1, 1000).projectionMatrix.elements，和 p.29 的公式逐格比對；再手動把一個點乘上去並除以 w。",
+      "status": "⬜",
+      "prereq": [
+        "L09-09",
+        "L07-04"
+      ]
+    },
+    {
+      "id": "L09-11",
+      "lecture": "L09",
+      "level": "V2",
+      "track": "three.js / 3D",
+      "title": "視體裁切與正交相機",
+      "body": "只有在 view volume 裡面的物體會顯示，其餘都被裁掉（clipped）。three.js 的 OrthographicCamera(left, right, top, bottom, near, far) 定義一個長方體視體，例如 (w/−2, w/2, h/2, h/−2, 1, 1000)；透視視體則是一個 frustum。",
+      "pages": "p.30–32",
+      "practice": "加一個 OrthographicCamera 與 CameraHelper，把 near、far 調小，看物體被近裁面與遠裁面切掉。",
+      "status": "⬜",
+      "prereq": [
+        "L09-03",
+        "L09-04"
+      ]
+    },
+    {
+      "id": "L09-12",
+      "lecture": "L09",
+      "level": "V3",
+      "track": "three.js / 3D",
+      "title": "透視相機參數",
+      "body": "PerspectiveCamera(fov, aspect, near, far) 中，fov 是垂直視角，aspect = 寬/高，near、far 是近、遠裁面。fov 越大，透視變形越明顯；視窗大小改變時要同步更新 aspect 並呼叫 updateProjectionMatrix()。",
+      "pages": "p.33–34",
+      "practice": "仿照 threejs.org/examples/#webgl_camera：按 O 或 P 鍵切換正交與透視相機，並用 CameraHelper 顯示兩者的視體。",
+      "status": "⬜",
+      "prereq": [
+        "L09-11",
+        "L06-04"
+      ]
+    }
+  ]
+}
